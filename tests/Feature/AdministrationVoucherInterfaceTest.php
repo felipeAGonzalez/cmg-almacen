@@ -102,6 +102,30 @@ class AdministrationVoucherInterfaceTest extends TestCase
         $this->get(route('administration-vouchers.index'))->assertOk()->assertSee('#'.$voucher->id);
     }
 
+    public function test_index_uses_bootstrap_pagination_without_oversized_svg_arrows(): void
+    {
+        $admin = User::factory()->administrator()->create();
+        $warehouse = Warehouse::factory()->create();
+        $cabinet = Cabinet::factory()->for($warehouse)->create();
+
+        foreach (range(1, 26) as $index) {
+            AdministrationVoucher::create([
+                'requested_by' => $admin->id,
+                'warehouse_id' => $warehouse->id,
+                'cabinet_id' => $cabinet->id,
+                'status' => AdministrationVoucherStatus::PENDING,
+                'requested_at' => now()->subMinutes($index),
+            ]);
+        }
+
+        $this->actingAs($admin)
+            ->get(route('administration-vouchers.index'))
+            ->assertOk()
+            ->assertSee('class="pagination"', false)
+            ->assertSee('page=2', false)
+            ->assertDontSee('<svg', false);
+    }
+
     public function test_admin_can_open_prefilled_edit_form_only_for_pending_voucher(): void
     {
         $admin = User::factory()->administrator()->create();

@@ -38,7 +38,7 @@
             <td class="text-end"><a href="{{ route('nursing-vouchers.show', $voucher) }}" class="btn btn-sm btn-outline-primary">Ver detalle</a></td>
         </tr>@endforeach
         </tbody></table></div>
-        @if($vouchers->hasPages())<div class="p-3 border-top">{{ $vouchers->links() }}</div>@endif
+        @if($vouchers->hasPages())<div class="p-3 border-top">{{ $vouchers->links('pagination::bootstrap-5') }}</div>@endif
     @endif
 </section>
 @endsection

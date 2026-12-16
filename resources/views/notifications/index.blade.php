@@ -57,7 +57,7 @@
                 @endforelse
             </div>
             @if ($section['items']->hasPages())
-                <div class="card-footer bg-white">{{ $section['items']->withQueryString()->links() }}</div>
+                <div class="card-footer bg-white">{{ $section['items']->withQueryString()->links('pagination::bootstrap-5') }}</div>
             @endif
         </section>
     @endforeach
